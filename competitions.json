@@ -25,7 +25,7 @@
         "name":               "OSCJ",
         "date":               "2026-04-24",
         "duration":           "24 Apr 2026",
-        "organizer":          "Ministry of Education and Research, National Cyber ??Security Directorate, Romanian Intelligence Service",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
         "position":           16,
         "total_participants": 150,
         "competition_filter": "osc",
@@ -36,11 +36,22 @@
         "name":               "OSCJ Simulation",
         "date":               "2026-04-17",
         "duration":           "24 Apr 2026",
-        "organizer":          "Ministry of Education and Research, National Cyber ??Security Directorate, Romanian Intelligence Service",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
         "position":           22,
         "total_participants": 150,
         "competition_filter": "osc",
         "is_final":           false,
+        "__comments":         ""
+    },
+    {
+        "name":               "OSCN",
+        "date":               "2026-05-16",
+        "duration":           "15-17 May 2026",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
+        "position":           7,
+        "total_participants": 20,
+        "competition_filter": "osc",
+        "is_final":           true,
         "__comments":         ""
     },
     {
