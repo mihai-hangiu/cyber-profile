@@ -1,6 +1,80 @@
 [
     {
+        "name":               "Algolympiada Final",
+        "prise":              "",
+        "medal":              "Silver",
+        "date":               "2026-12-05",
+        "duration":           "5-6 Dec 2026",
+        "organizer":          "Algolymp",
+        "position":           9,
+        "total_participants": 30,
+        "competition_filter": "algolymp",
+        "is_final":           true,
+        "timeline":           "First silver medal at a high-school competition",
+        "__comments":         "Calificari online cu AI, apoi finala fara AI, unica pe liceu. Pozitia 10 in total cu tot cu facultate si 9 pe liceu."
+    },
+    {
+        "name":               "National Cyber Security Olympiad",
+        "prise":              "",
+        "medal":              "Bronze",
+        "date":               "2026-05-16",
+        "duration":           "15-17 May 2026",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
+        "position":           7,
+        "category":           "9th grade",
+        "total_participants": 20,
+        "competition_filter": "osc",
+        "is_final":           true,
+        "timeline":           "First national qualification (Ministry of Education and Research) and first medal",
+        "__comments":         ""
+    },
+    {
+        "name":               "County Cybersecurity Olympiad",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2026-04-24",
+        "duration":           "24 Apr 2026",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
+        "position":           16,
+        "category":           "9th grade",
+        "total_participants": 150,
+        "competition_filter": "osc",
+        "is_final":           false,
+        "__comments":         ""
+    },
+    {
+        "name":               "County Cybersecurity Olympiad Simulation",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2026-04-17",
+        "duration":           "24 Apr 2026",
+        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
+        "position":           22,
+        "category":           "9th grade",
+        "total_participants": 150,
+        "competition_filter": "osc",
+        "is_final":           false,
+        "__comments":         ""
+    },
+
+    {
+        "name":               "Unbreakable Romania Teams Final",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2025-03-15",
+        "duration":           "15-17 Mar 2025",
+        "organizer":          "Bit Sentinel & Orange Romania",
+        "position":           7,
+        "total_participants": 320,
+        "competition_filter": "unr",
+        "is_final":           true,
+        "timeline":           "First participation in a final round",
+        "__comments":         "First participation at Unbreakable. 1st in school."
+    },
+    {
         "name":               "Unbreakable Romania Teams Quals",
+        "prise":              "",
+        "medal":              "",
         "date":               "2025-03-15",
         "duration":           "15-17 Mar 2025",
         "organizer":          "Bit Sentinel & Orange Romania",
@@ -10,63 +84,11 @@
         "is_final":           false,
         "__comments":         ""
     },
-    {
-        "name":               "Unbreakable Romania Teams Final",
-        "date":               "2025-03-15",
-        "duration":           "15-17 Mar 2025",
-        "organizer":          "Bit Sentinel & Orange Romania",
-        "position":           7,
-        "total_participants": 320,
-        "competition_filter": "unr",
-        "is_final":           true,
-        "__comments":         "First participation at Unbreakable. 1st in school."
-    },
-    {
-        "name":               "County Cybersecurity Olympiad",
-        "date":               "2026-04-24",
-        "duration":           "24 Apr 2026",
-        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
-        "position":           16,
-        "total_participants": 150,
-        "competition_filter": "osc",
-        "is_final":           false,
-        "__comments":         ""
-    },
-    {
-        "name":               "County Cybersecurity Olympiad Simulation",
-        "date":               "2026-04-17",
-        "duration":           "24 Apr 2026",
-        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
-        "position":           22,
-        "total_participants": 150,
-        "competition_filter": "osc",
-        "is_final":           false,
-        "__comments":         ""
-    },
-    {
-        "name":               "National Cyber Security Olympiad - won Bronze Medal",
-        "date":               "2026-05-16",
-        "duration":           "15-17 May 2026",
-        "organizer":          "Ministry of Education and Research, National Cyber Security Directorate, Romanian Intelligence Service",
-        "position":           7,
-        "total_participants": 20,
-        "competition_filter": "osc",
-        "is_final":           true,
-        "__comments":         ""
-    },
-    {
-        "name":               "RoCSC Quals",
-        "date":               "2024-11-05",
-        "duration":           "5-6 Nov 2024",
-        "organizer":          "Romanian Intelligence Service, National Association for Information Systems Security, National Cyber ??Security Directorate",
-        "position":           54,
-        "total_participants": 200,
-        "competition_filter": "rocsc",
-        "is_final":           false,
-        "__comments":         "National selection for Romanian Cyber Security Challenge. Qualified."
-    },
+
     {
         "name":               "UniVsThreats",
+        "prise":              "",
+        "medal":              "",
         "date":               "2024-12-08",
         "duration":           "8-10 Dec 2024",
         "organizer":          "West University of Timisoara",
@@ -75,5 +97,19 @@
         "competition_filter": "other",
         "is_final":           false,
         "__comments":         "International university-level competition. Participated as a high-school student."
+    },
+    {
+        "name":               "RoCSC Quals",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2024-11-05",
+        "duration":           "5-6 Nov 2024",
+        "organizer":          "Romanian Intelligence Service, National Association for Information Systems Security, National Cyber ??Security Directorate",
+        "position":           54,
+        "total_participants": 200,
+        "competition_filter": "rocsc",
+        "is_final":           false,
+        "timeline":           "First participation in a cybersecurity competition",
+        "__comments":         "National selection for Romanian Cyber Security Challenge. Qualified."
     }
 ]

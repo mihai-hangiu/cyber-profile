@@ -1,140 +1,118 @@
 # PROJECT_CONTEXT.md — Stefan Hangiu Cyber Portfolio
 
 ## Purpose
-Personal presentation site for **Stefan Hangiu**, 9th grade student (Math-Computer Science),
-passionate about cybersecurity, ethical hacking, CTF, AI, and Linux.
+Personal presentation site for **Stefan Hangiu**, 10th grade student (Math-Computer Science),
+passionate about cybersecurity, ethical hacking, CTF, AI, and Linux (Arch).
 Hosted on GitHub Pages (static: HTML + JS + JSON, no backend).
+
+Owner communicates in Romanian; **all site text, code and comments are in English**.
 
 ---
 
 ## File structure
 
 ```
-stefan-hangiu-site/
+cyber-profile/
 ├── index.html              # The entire site (HTML + CSS + JS)
-├── competitions.json       # Competition data — edit this file
-├── PROJECT_CONTEXT.md      # This file
-└── README.md               # Deploy and editing instructions
+├── competitions.json       # Source of truth for competitions, stats and timeline
+├── PROJECT_CONTEXT.md      # This file (rules for regenerating the pages)
+└── (other files: pcap tools, notes — unrelated to the site)
 ```
 
-> **Note:** `competitions.json` lives in the **same folder** as `index.html`.
-> The site loads it via `fetch('competitions.json')`.
+`competitions.json` must be in the **same folder** as `index.html` (loaded with `fetch('competitions.json')`).
 
 ---
 
 ## How the site works
 
-- **Single HTML file** with 3 simulated pages (JS-driven, no reload): `home`, `competitions`, `profile`.
-- Competitions are loaded asynchronously from `competitions.json` via `fetch()`.
-- **Responsive design** via a single HTML/CSS file with media queries — works on desktop and mobile without separate versions.
-- Mobile hamburger menu appears below 768px width.
-- All text (code, comments, UI labels) is in **English**.
-
----
-
-## Editing profile data
-
-Personal data (name, handle, tagline, about, skills, tools, timeline, links) is edited directly
-in `index.html`, inside the `CONFIG` object in the `<script>` block at the bottom of the file.
-
-```js
-const CONFIG = {
-    profile: {
-        name:    "Stefan Hangiu",
-        handle:  "@shx0",
-        tagline: "Breaking things to understand them.",
-        links: [
-            { type: "github",  label: "GH", url: "https://github.com/shx0" },
-            // ...
-        ],
-    },
-    about:    [ "Paragraph 1...", "Paragraph 2..." ],
-    skills:   [ "Web Exploitation", "Forensics", ... ],
-    tools:    [ "Burp Suite", "Ghidra", ... ],
-    timeline: [ { year: "2025", title: "Title", desc: "Description" }, ... ],
-};
-```
+- Single HTML file with 3 simulated pages (JS-driven): `home`, `competitions`, `profile`.
+- `competitions.json` is loaded once at startup; `renderCompetitions(comps)` and `renderTimeline(comps)` are called with the loaded array.
+- Personal data (name, handle, tagline, about, skills, tools, links) lives in the `CONFIG` object in the `<script>` block of `index.html`. `CONFIG` has **no timeline** anymore.
+- Responsive (media queries); hamburger menu below 768px.
+- If loading fails, the competitions grid shows an error. If opened via `file://` the message tells to run a local server.
 
 ---
 
 ## competitions.json schema
 
-Each entry in `competitions.json`:
+Array of objects. Keep the array sorted by `date`, **descending** (newest first); the renderer also sorts by `date` descending.
 
-| Field                | Type              | Shown on site  | Description                                                    |
-|----------------------|-------------------|----------------|----------------------------------------------------------------|
-| `name`               | string            | Yes            | Competition name                                               |
-| `date`               | string YYYY-MM-DD | Yes            | Main date (first day or key day)                               |
-| `duration`           | string            | Yes (subtitle) | Full date range, e.g. "15-17 Mar 2025"                         |
-| `organizer`          | string            | Yes            | Organizer(s)                                                   |
-| `position`           | number            | Yes            | Overall rank in the competition                                |
-| `total_participants` | number            | Yes            | Total number of participants                                   |
-| `competition_filter` | string            | No*            | Filter key: `unr` / `rocsc` / `osc` / `other`                 |
-| `is_final`           | boolean           | No**           | true if this was a finals-stage participation                  |
-| `__comments`         | string            | No             | Private notes — not displayed on site                          |
+| Field                | Type              | Used for |
+|----------------------|-------------------|----------|
+| `name`               | string            | Card title; timeline title |
+| `prise`              | string            | Prize. Always present, `""` if none. Not displayed currently |
+| `medal`              | string            | `"Gold"` / `"Silver"` / `"Bronze"` or `""`. Counted in Medals stat |
+| `date`               | string YYYY-MM-DD | Sorting; card date |
+| `duration`           | string            | Card subtitle; timeline date text |
+| `organizer`          | string            | Card organizer line |
+| `position`           | number            | Rank badge (`#N`), Top 10 stat, badge color |
+| `category`           | string (optional) | Label under the rank. Absent → `highschool` |
+| `total_participants` | number            | Card participants |
+| `competition_filter` | string            | Filter key (see below) |
+| `is_final`           | boolean           | Total Finals stat |
+| `timeline`           | string (optional) | If present, the entry appears in the Profile timeline; value = description |
+| `__comments`         | string            | Private notes, never displayed |
 
-*Used for the filter buttons (All / UNR / RoCSC / OSC / Other).
-**Counted in the "Finals" stat card on the competitions page.
-
-### Filter values for `competition_filter`
-- `"unr"`   — Unbreakable Romania
-- `"rocsc"` — Romanian Cyber Security Challenge
-- `"osc"`   — Olimpiada de Securitate Cibernetica (or similar OSC event)
-- `"other"` — Everything else
+Rules when adding an entry: include **all** fields above (`prise` and `medal` as `""` when empty); `category` and `timeline` only when applicable; insert at the position that keeps `date` descending.
 
 ---
 
-## Stats bar (competitions page)
+## Generation rules (derive pages from the JSON)
 
-| Card         | Logic                                               |
-|--------------|-----------------------------------------------------|
-| Competitions | Total number of entries in `competitions.json`      |
-| Finals       | Count of entries where `is_finals === true`         |
-| Top 10       | Count where `position_overall <= 10`                |
-| *(Top 3)*    | *Commented out — activate in `renderCompetitions()` when needed* |
+### Competitions page
+1. **Sorting:** all lists sorted by `date` descending.
+2. **Stats bar ("Sumar Competitii")** — always computed from the full unfiltered list, exactly 4 cards in this order:
+   - **Total Competitions** = number of entries
+   - **Total Finals** = entries with `is_final === true`
+   - **Top 10** = entries with `position <= 10`
+   - **Medals** = entries with non-empty `medal`
+   Stat labels use a light, near-white color (`#e8f1ee`) for readability; values stay green.
+3. **Filter buttons** (fixed, not derived from data): `ALL`, `UNR` (`unr`), `RoCSC` (`rocsc`), `OSC` (`osc`), `Algolymp` (`algolymp`), `Other` (`other`). A new `competition_filter` value requires a new button in `FILTER_LABELS`.
+4. **Card:**
+   - Rank badge: `#<position>`; the label below it is `category` in **UPPERCASE** if present, otherwise **`HIGHSCHOOL`** (never the word "overall").
+   - Title `name` followed by a small medal emoji (🥇/🥈/🥉) when `medal` is set (so do **not** write "Silver Medal" in `name`), organizer as `// <organizer>`, `Participants: <total_participants>`.
+   - Right side: formatted `date` (e.g. `5 Dec 2026`) and `duration` (dimmed) if present.
+5. **Badge color by `position`:** 1–5 `gold` (#ffd600), 6–10 `silver` (#b0bec5), 11–15 `bronze` (#ff9100), 16+ `other` (cyan).
+6. Home page shows the total number of competitions (`comp-count-display`) = Total Competitions.
 
----
+### Profile page — Timeline
+- Built **only** from entries that have a `timeline` field.
+- Sorted by `date` descending.
+- Each item: date line = `duration`; title = `name` + medal emoji if `medal` is set; description = `timeline`.
 
-## Medal color thresholds (rank badge on cards)
+### Profile page — Skills / Tools
+- Skills: Web Exploitation, Reverse Engineering, Forensics, Cryptography, Binary Exploitation, OSINT, Network Analysis, Arch Linux, Steganography, AI, Pwn. (Use "AI", not "AI/ML".)
+- Tools: Burp Suite, Ghidra, Wireshark, Nmap, Python, GDB, Volatility, CyberChef, Docker, John the Ripper.
 
-| CSS class | Positions | Color    |
-|-----------|-----------|----------|
-| `gold`    | 1–5       | #ffd600  |
-| `silver`  | 6–10      | #b0bec5  |
-| `bronze`  | 11–15     | #ff9100  |
-| `other`   | 16+       | cyan     |
+### Home page terminal
+- OS is **Arch**: prompt is `stefan@arch:~$`, terminal title `stefan@arch:~`. Never "kali".
+- `CLASS="10th Grade — Math-Computer Science"` (English, current grade 10; update when the grade changes).
+- About text mentions Linux (Arch) and the 10th grade.
 
 ---
 
 ## Design
 
-- **Theme:** Dark cyber / terminal green
-- **Fonts:** Orbitron (display), Share Tech Mono (mono), Rajdhani (body)
-- **Primary colors:** `#00ff88` (green), `#00e5ff` (cyan), `#ff3d5a` (red), `#ffd600` (gold)
-- **Background effect:** Matrix rain canvas (binary/hex chars, low opacity)
-- **Profile logo:** Animated cyber shield SVG with scan-line and glow-pulse effect
-- **Competition cards:** Color-coded by position range (gold/silver/bronze/cyan)
-- **Sub-ranks:** Shown on card only when `position_grade` or `position_school` are non-null
-
----
-
-## GitHub Pages limitations
-
-- No server-side code (no PHP, Python, Node.js).
-- `fetch('competitions.json')` works on GitHub Pages (HTTPS, same-origin).
-- **Warning:** `fetch()` does NOT work when opening `index.html` directly from the filesystem (`file://`).
-  Always use a local server for development: `python -m http.server 8080`.
-- External resources (Google Fonts) require internet access.
+- Dark cyber / terminal green theme.
+- Fonts: Orbitron (display), Share Tech Mono (mono), Rajdhani (body).
+- Colors: `#00ff88` green, `#00e5ff` cyan, `#ff3d5a` red, `#ffd600` gold.
+- Matrix rain canvas background; animated cyber shield SVG on profile.
 
 ---
 
 ## Local development
 
 ```bash
-# In the project directory:
 python -m http.server 8080
-# Open: http://localhost:8080
+# Open http://localhost:8080
 ```
+
+`fetch()` does NOT work on `file://` — always use a local server. After editing, hard-reload (Ctrl+F5) to avoid cached JSON.
+
+## Deploy (GitHub Pages)
+
+Push all files to a GitHub repo, then Settings → Pages → Source: main branch, `/ (root)`.
+External resources (Google Fonts) need internet access.
 
 ---
 
@@ -142,5 +120,6 @@ python -m http.server 8080
 
 | Session | Changes |
 |---------|---------|
-| #1 | Initial build. Migrated from `competitions.js` global to async JSON fetch. Shield SVG replaces rotating initials avatar. Added `position_grade`, `position_school`, `duration`, `notes` to JSON schema. Category badge removed from cards (kept in JSON for filtering). |
-| #3 | JSON schema cleanup: removed `category`, `position_grade`, `position_school`; renamed `position_overall` → `position`, `totalParticipants` → `total_participants`, `is_finals` → `is_final`; added `__comments` (private notes field). Updated index.html to match. |
+| #1 | Initial build; async JSON fetch; shield SVG avatar. |
+| #3 | JSON schema cleanup (`position`, `total_participants`, `is_final`, `__comments`). |
+| #4 | Fixed "Could not load competitions data" (cause: opened via `file://`; error message now explains it). Stats bar changed to 4 cards (Total Competitions / Total Finals / Top 10 / Medals), lighter labels. Added `prise`, `medal` (all entries), `category`, `timeline` fields. Rank label = `category` or `HIGHSCHOOL`, uppercase. JSON sorted by `date` desc. Added `Algolymp` filter. Timeline now generated from JSON `timeline` field. Skills: added Pwn, "AI/ML"→"AI", "Arch Linux". Kali → Arch everywhere. Class → "10th Grade — Math-Computer Science". |

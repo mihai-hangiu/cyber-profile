@@ -254,7 +254,7 @@
 
         .stat-card:hover { border-color: var(--border-glow); box-shadow: 0 0 20px var(--green-glow); }
         .stat-value { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--green-primary); text-shadow: 0 0 15px var(--green-glow-strong); }
-        .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: #e8f1ee; margin-top: 0.2rem; letter-spacing: 1px; text-transform: uppercase; }
 
         .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 
@@ -322,6 +322,7 @@
         .comp-rank.other  { color: var(--cyan); }
 
         .comp-info h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 500px; }
+        .medal-icon { font-size: 1.25em; vertical-align: -0.1em; margin-left: 0.15em; }
         .comp-info .organizer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dim); }
         .comp-info .comp-participants { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem; }
         .comp-info .comp-participants span { color: var(--cyan); }
@@ -543,21 +544,21 @@
                     <div class="terminal-dot red"></div>
                     <div class="terminal-dot yellow"></div>
                     <div class="terminal-dot green"></div>
-                    <span class="terminal-title">stefan@kali:~</span>
+                    <span class="terminal-title">stefan@arch:~</span>
                 </div>
                 <div class="hero-pre">
                     <span class="comment">#!/usr/bin/env bash</span><br>
-                    <span class="prompt">stefan@kali:~$</span> <span class="cmd">whoami --verbose</span><br>
+                    <span class="prompt">stefan@arch:~$</span> <span class="cmd">whoami --verbose</span><br>
                     <span class="output">
                         NAME=<span class="highlight">"Stefan Hangiu"</span><br>
                         HANDLE=<span class="val-cyan">"@shx0"</span><br>
                         ROLE=<span class="highlight">"CTF Player &amp; Ethical Hacker"</span><br>
-                        CLASS=<span class="val-cyan">"IX — Matematica-Informatica"</span><br>
+                        CLASS=<span class="val-cyan">"10th Grade — Math-Computer Science"</span><br>
                         STATUS=<span class="highlight">"Always learning..."</span><br>
                     </span>
-                    <span class="prompt">stefan@kali:~$</span> <span class="cmd">cat /var/ctf/score.json | jq '.total'</span><br>
+                    <span class="prompt">stefan@arch:~$</span> <span class="cmd">cat /var/ctf/score.json | jq '.total'</span><br>
                     <span class="output"><span class="highlight" id="comp-count-display">...</span> competitions</span><br><br>
-                    <span class="prompt">stefan@kali:~$</span> <span class="typing-cursor"></span>
+                    <span class="prompt">stefan@arch:~$</span> <span class="typing-cursor"></span>
                 </div>
             </div>
             <p class="hero-subtitle">// CTF &nbsp;&bull;&nbsp; ETHICAL HACKING &nbsp;&bull;&nbsp; AI &nbsp;&bull;&nbsp; LINUX</p>
@@ -704,15 +705,15 @@
         },
 
         about: [
-            "I'm Stefan, a 9th grade student (Math-Computer Science), passionate about cybersecurity, ethical hacking, and artificial intelligence. I started exploring CTFs and cyber security at the very beginning of high school.",
+            "I'm Stefan, a 10th grade student (Math-Computer Science), passionate about cybersecurity, ethical hacking, and artificial intelligence. I started exploring CTFs and cyber security at the very beginning of high school.",
             "I enjoy tackling challenges across a wide range: web exploitation, forensics, reverse engineering, cryptography, and pwn. Every competition is a chance to learn something I didn't know before.",
-            "Outside of CTFs I explore Linux, networking, AI, and anything else at the intersection of technology. Long-term goal: contribute to a safer internet.",
+            "Outside of CTFs I explore Linux (Arch), networking, AI, and anything else at the intersection of technology. Long-term goal: contribute to a safer internet.",
         ],
 
         skills: [
             "Web Exploitation", "Reverse Engineering", "Forensics",
             "Cryptography", "Binary Exploitation", "OSINT",
-            "Network Analysis", "Linux", "Steganography", "AI / ML",
+            "Network Analysis", "Arch Linux", "Steganography", "AI", "Pwn",
         ],
 
         tools: [
@@ -720,12 +721,6 @@
             "GDB", "Volatility", "CyberChef", "Docker", "John the Ripper",
         ],
 
-        timeline: [
-            { year: "2024", title: "First CTF",                    desc: "First participation in a cybersecurity competition." },
-            { year: "2024", title: "RoCSC Selection — 2nd Place",  desc: "Qualified at the Romanian Cyber Security Challenge national selection." },
-            { year: "2025", title: "PicoCTF 2025 — Top 3 Global",  desc: "3rd place out of 8,000 participants, organized by Carnegie Mellon University." },
-            { year: "2025", title: "CyberEdu CTF — 1st Place",     desc: "First win: 1st place at the CyberEdu CTF." },
-        ],
     };
 
     /* ═══════════════════════════════════════════════════════════
@@ -789,11 +784,23 @@
         document.getElementById('skillsContainer').innerHTML = CONFIG.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
         document.getElementById('toolsContainer').innerHTML  = CONFIG.tools.map(t => `<span class="skill-tag">${t}</span>`).join('');
 
-        document.getElementById('timelineContainer').innerHTML = CONFIG.timeline.map(t => `
+    }
+
+    // Small medal emoji appended after a name (Gold / Silver / Bronze)
+    function medalIcon(medal) {
+        const icons = { gold: '🥇', silver: '🥈', bronze: '🥉' };
+        const icon = icons[(medal || '').toLowerCase()];
+        return icon ? ` <span class="medal-icon" title="${medal} medal">${icon}</span>` : '';
+    }
+
+    // Timeline: only competitions that have a "timeline" field, newest first
+    function renderTimeline(comps) {
+        const items = comps.filter(c => c.timeline).sort((a, b) => new Date(b.date) - new Date(a.date));
+        document.getElementById('timelineContainer').innerHTML = items.map(c => `
             <div class="timeline-item">
-                <div class="timeline-year">${t.year}</div>
-                <div class="timeline-title">${t.title}</div>
-                <div class="timeline-desc">${t.desc}</div>
+                <div class="timeline-year">${c.duration}</div>
+                <div class="timeline-title">${c.name}${medalIcon(c.medal)}</div>
+                <div class="timeline-desc">${c.timeline}</div>
             </div>
         `).join('');
     }
@@ -809,16 +816,19 @@
         // const top3Count = comps.filter(c => c.position <= 3).length;  // disabled — activate later
         const top10Count  = comps.filter(c => c.position <= 10).length;
 
+        const medalCount  = comps.filter(c => c.medal).length;
+
         document.getElementById('statsBar').innerHTML = `
-            <div class="stat-card"><div class="stat-value">${totalComps}</div><div class="stat-label">Competitions</div></div>
-            <div class="stat-card"><div class="stat-value">${finalCount}</div><div class="stat-label">Finals</div></div>
+            <div class="stat-card"><div class="stat-value">${totalComps}</div><div class="stat-label">Total Competitions</div></div>
+            <div class="stat-card"><div class="stat-value">${finalCount}</div><div class="stat-label">Total Finals</div></div>
             <div class="stat-card"><div class="stat-value">${top10Count}</div><div class="stat-label">Top 10</div></div>
+            <div class="stat-card"><div class="stat-value">${medalCount}</div><div class="stat-label">Medals</div></div>
         `;
 
         document.getElementById('comp-count-display').textContent = totalComps;
 
         // Fixed filter buttons (not derived from data)
-        const FILTER_LABELS = { all: 'ALL', unr: 'UNR', rocsc: 'RoCSC', osc: 'OSC', other: 'Other' };
+        const FILTER_LABELS = { all: 'ALL', unr: 'UNR', rocsc: 'RoCSC', osc: 'OSC', algolymp: 'Algolymp', other: 'Other' };
         let filterHTML = '';
         Object.entries(FILTER_LABELS).forEach(([key, label]) => {
             filterHTML += `<button class="filter-btn ${filter === key ? 'active' : ''}" data-filter="${key}">${label}</button>`;
@@ -845,10 +855,10 @@
                 <div class="comp-card ${rankClass}" style="animation-delay: ${i * 0.055}s">
                     <div class="comp-rank ${rankClass}">
                         #${pos}
-                        <span class="rank-label">overall</span>
+                        <span class="rank-label">${(comp.category || 'highschool').toUpperCase()}</span>
                     </div>
                     <div class="comp-info">
-                        <h3 title="${comp.name}">${comp.name}</h3>
+                        <h3 title="${comp.name}">${comp.name}${medalIcon(comp.medal)}</h3>
                         <div class="organizer">// ${comp.organizer}</div>
                         <div class="comp-participants">Participants: <span>${comp.total_participants.toLocaleString('en-US')}</span></div>
                     </div>
@@ -900,12 +910,15 @@
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const comps = await response.json();
             renderCompetitions(comps);
+            renderTimeline(comps);
         } catch (err) {
             console.error('Could not load competitions.json:', err);
             document.getElementById('comp-count-display').textContent = '?';
             document.getElementById('competitionsGrid').innerHTML =
                 `<p style="font-family:var(--font-mono);color:var(--text-dim);text-align:center;padding:3rem;">
-                    // Could not load competitions data.<br>Make sure competitions.json is in the same folder as index.html.
+                    // Could not load competitions data.<br>${location.protocol === 'file:'
+                        ? 'The page was opened directly from disk (file://), which blocks loading competitions.json.<br>Run <b>python -m http.server 8080</b> in this folder and open http://localhost:8080'
+                        : 'Make sure competitions.json is in the same folder as index.html.'}
                  </p>`;
         }
     }
