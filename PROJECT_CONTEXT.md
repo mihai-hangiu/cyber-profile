@@ -27,7 +27,7 @@ cyber-profile/
 
 - Single HTML file with 3 simulated pages (JS-driven): `home`, `competitions`, `profile`.
 - `competitions.json` is loaded once at startup; `renderCompetitions(comps)` and `renderTimeline(comps)` are called with the loaded array.
-- Personal data (name, handle, tagline, about, skills, tools, links) lives in the `CONFIG` object in the `<script>` block of `index.html`. `CONFIG` has **no timeline** anymore.
+- Personal data (name, tagline, about, skills, tools, links) lives in the `CONFIG` object in the `<script>` block of `index.html`. `CONFIG` has **no timeline** anymore.
 - Responsive (media queries); hamburger menu below 768px.
 - If loading fails, the competitions grid shows an error. If opened via `file://` the message tells to run a local server.
 

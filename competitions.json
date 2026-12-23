@@ -14,6 +14,21 @@
         "__comments":         "Calificari online cu AI, apoi finala fara AI, unica pe liceu. Pozitia 10 in total cu tot cu facultate si 9 pe liceu."
     },
     {
+        "name":               "CTF@AC Final",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2026-10-31",
+        "duration":           "30 Oct - 1 Nov 2026",
+        "organizer":          "Politehnica University Timișoara & Continental",
+        "position":           12,
+        "category":           "",
+        "total_participants": 100,
+        "competition_filter": "",
+        "is_final":           true,
+        "timeline":           "First final held in another city",
+        "__comments":         ""
+    },
+    {
         "name":               "National Cyber Security Olympiad",
         "prise":              "",
         "medal":              "Bronze",
@@ -27,6 +42,20 @@
         "is_final":           true,
         "timeline":           "First national qualification (Ministry of Education and Research) and first medal",
         "__comments":         ""
+    },
+    {
+        "name":               "CTF@AC Quals",
+        "prise":              "",
+        "medal":              "",
+        "date":               "2026-04-26",
+        "duration":           "25-26 Apr 2026",
+        "organizer":          "Politehnica University Timișoara & Continental",
+        "position":           15,
+        "category":           "",
+        "total_participants": 100,
+        "competition_filter": "",
+        "is_final":           false,
+        "__comments":         "https://ctftime.org/event/3192/ pozitia 30"
     },
     {
         "name":               "County Cybersecurity Olympiad",
@@ -61,22 +90,22 @@
         "name":               "Unbreakable Romania Teams Final",
         "prise":              "",
         "medal":              "",
-        "date":               "2025-03-15",
-        "duration":           "15-17 Mar 2025",
+        "date":               "2026-03-28",
+        "duration":           "27-29 Mar 2026",
         "organizer":          "Bit Sentinel & Orange Romania",
         "position":           7,
         "total_participants": 320,
         "competition_filter": "unr",
         "is_final":           true,
         "timeline":           "First participation in a final round",
-        "__comments":         "First participation at Unbreakable. 1st in school."
+        "__comments":         ""
     },
     {
         "name":               "Unbreakable Romania Teams Quals",
         "prise":              "",
         "medal":              "",
-        "date":               "2025-03-15",
-        "duration":           "15-17 Mar 2025",
+        "date":               "2026-03-07",
+        "duration":           "6-8 Mar 2026",
         "organizer":          "Bit Sentinel & Orange Romania",
         "position":           5,
         "total_participants": 320,
@@ -89,27 +118,27 @@
         "name":               "UniVsThreats",
         "prise":              "",
         "medal":              "",
-        "date":               "2024-12-08",
-        "duration":           "8-10 Dec 2024",
+        "date":               "2026-02-27",
+        "duration":           "27-28 Feb 2026",
         "organizer":          "West University of Timisoara",
         "position":           14,
         "total_participants": 1200,
         "competition_filter": "other",
         "is_final":           false,
-        "__comments":         "International university-level competition. Participated as a high-school student."
+        "__comments":         "International university-level competition. Participated as a high-school student. https://cybersec.uvt.ro/events/UniVsThreats26Quals/ pozitia 14, echipa idk."
     },
     {
         "name":               "RoCSC Quals",
         "prise":              "",
         "medal":              "",
-        "date":               "2024-11-05",
-        "duration":           "5-6 Nov 2024",
+        "date":               "2026-02-20",
+        "duration":           "20-22 Feb 2026",
         "organizer":          "Romanian Intelligence Service, National Association for Information Systems Security, National Cyber ??Security Directorate",
         "position":           54,
         "total_participants": 200,
         "competition_filter": "rocsc",
         "is_final":           false,
         "timeline":           "First participation in a cybersecurity competition",
-        "__comments":         "National selection for Romanian Cyber Security Challenge. Qualified."
+        "__comments":         "National selection for Romanian Cyber Security Challenge."
     }
 ]

@@ -551,7 +551,6 @@
                     <span class="prompt">stefan@arch:~$</span> <span class="cmd">whoami --verbose</span><br>
                     <span class="output">
                         NAME=<span class="highlight">"Stefan Hangiu"</span><br>
-                        HANDLE=<span class="val-cyan">"@shx0"</span><br>
                         ROLE=<span class="highlight">"CTF Player &amp; Ethical Hacker"</span><br>
                         CLASS=<span class="val-cyan">"10th Grade — Math-Computer Science"</span><br>
                         STATUS=<span class="highlight">"Always learning..."</span><br>
@@ -648,7 +647,6 @@
                         </div>
 
                         <div class="profile-name" id="profileName">Stefan Hangiu</div>
-                        <div class="profile-handle" id="profileHandle">@handle</div>
                         <div class="profile-tagline" id="profileTagline">"Hack the planet."</div>
                         <div class="profile-links" id="profileLinks"></div>
                     </div>
@@ -695,7 +693,6 @@
 
         profile: {
             name:    "Stefan Hangiu",
-            handle:  "@shx0",
             tagline: "Breaking things to understand them.",
             links: [
                 { type: "github",  label: "GH", url: "https://github.com/xxportocalaxx1" },
@@ -773,7 +770,6 @@
     function renderProfile() {
         const p = CONFIG.profile;
         document.getElementById('profileName').textContent    = p.name;
-        document.getElementById('profileHandle').textContent  = p.handle;
         document.getElementById('profileTagline').textContent = '"' + p.tagline + '"';
 
         document.getElementById('profileLinks').innerHTML = p.links.map(l =>
